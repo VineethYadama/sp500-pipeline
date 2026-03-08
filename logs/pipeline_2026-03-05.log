@@ -1,0 +1,25 @@
+2026-03-05 18:01:50 | INFO | ingestion.fred_ingestion:110 — Starting macro ingestion for 8 series
+2026-03-05 18:01:50 | DEBUG | ingestion.fred_ingestion:94 — Fetched 60 observations for FEDFUNDS
+2026-03-05 18:01:50 | INFO | ingestion.fred_ingestion:123 — Fetched fed_funds_rate: 60 observations
+2026-03-05 18:01:50 | DEBUG | ingestion.fred_ingestion:94 — Fetched 58 observations for CPIAUCSL
+2026-03-05 18:01:50 | INFO | ingestion.fred_ingestion:123 — Fetched cpi_all_items: 58 observations
+2026-03-05 18:01:50 | DEBUG | ingestion.fred_ingestion:94 — Fetched 58 observations for UNRATE
+2026-03-05 18:01:50 | INFO | ingestion.fred_ingestion:123 — Fetched unemployment_rate: 58 observations
+2026-03-05 18:01:51 | DEBUG | ingestion.fred_ingestion:94 — Fetched 20 observations for A191RL1Q225SBEA
+2026-03-05 18:01:51 | INFO | ingestion.fred_ingestion:123 — Fetched gdp_growth: 20 observations
+2026-03-05 18:01:51 | DEBUG | ingestion.fred_ingestion:94 — Fetched 60 observations for GS10
+2026-03-05 18:01:51 | INFO | ingestion.fred_ingestion:123 — Fetched 10yr_treasury: 60 observations
+2026-03-05 18:01:51 | DEBUG | ingestion.fred_ingestion:94 — Fetched 1283 observations for VIXCLS
+2026-03-05 18:01:51 | INFO | ingestion.fred_ingestion:123 — Fetched vix: 1283 observations
+2026-03-05 18:01:55 | ERROR | ingestion.fred_ingestion:126 — Failed to fetch sp500_pe_ratio (CAPE): 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=CAPE&api_key=e6999ccfc2bf69cefe2a338a3f743058&file_type=json&observation_start=2021-03-06&observation_end=2026-03-05
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:94 — Fetched 59 observations for M2SL
+2026-03-05 18:01:56 | INFO | ingestion.fred_ingestion:123 — Fetched m2_money_supply: 59 observations
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:134 — Wrote fed_funds_rate → data/bronze/macro/fed_funds_rate.parquet
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:134 — Wrote cpi_all_items → data/bronze/macro/cpi_all_items.parquet
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:134 — Wrote unemployment_rate → data/bronze/macro/unemployment_rate.parquet
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:134 — Wrote gdp_growth → data/bronze/macro/gdp_growth.parquet
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:134 — Wrote 10yr_treasury → data/bronze/macro/10yr_treasury.parquet
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:134 — Wrote vix → data/bronze/macro/vix.parquet
+2026-03-05 18:01:56 | DEBUG | ingestion.fred_ingestion:134 — Wrote m2_money_supply → data/bronze/macro/m2_money_supply.parquet
+2026-03-05 18:01:56 | INFO | ingestion.fred_ingestion:148 — Wrote combined macro table: 1305 rows, 8 columns
+2026-03-05 18:01:56 | INFO | ingestion.fred_ingestion:150 — Macro ingestion complete: {'fed_funds_rate': 60, 'cpi_all_items': 58, 'unemployment_rate': 58, 'gdp_growth': 20, '10yr_treasury': 60, 'vix': 1283, 'sp500_pe_ratio': 0, 'm2_money_supply': 59}

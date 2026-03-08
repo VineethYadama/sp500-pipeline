@@ -1,0 +1,87 @@
+name: Data Quality Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 12 * * 1-5'  # Run weekdays at noon UTC
+
+jobs:
+  data-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install yfinance pandas pyarrow python-dotenv tenacity tqdm pydantic pydantic-settings loguru great-expectations==1.14.0
+
+      - name: Fetch sample data
+        env:
+          ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
+        run: |
+          python -c "
+          import yfinance as yf
+          import pandas as pd
+          import os
+          os.makedirs('data/bronze/stocks/AAPL', exist_ok=True)
+          os.makedirs('data/bronze/stocks/MSFT', exist_ok=True)
+          os.makedirs('data/bronze/stocks/GOOGL', exist_ok=True)
+          for ticker in ['AAPL', 'MSFT', 'GOOGL']:
+              df = yf.download(ticker, start='2020-01-01', progress=False)
+              df.columns = [c[0].lower() for c in df.columns]
+              df['ticker'] = ticker
+              df.index.name = 'date'
+              df = df.reset_index()
+              df.to_parquet(f'data/bronze/stocks/{ticker}/data.parquet', index=False)
+          print('Sample data fetched successfully')
+          "
+
+      - name: Run data quality checks
+        run: |
+          python -c "
+          import great_expectations as gx
+          import pandas as pd
+          from pathlib import Path
+
+          # Load sample data
+          files = list(Path('data/bronze/stocks').glob('*/data.parquet'))
+          df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+          print(f'Loaded {len(df)} rows from {len(files)} tickers')
+
+          # Run checks
+          context = gx.get_context(mode='ephemeral')
+          ds = context.data_sources.add_pandas('stocks')
+          asset = ds.add_dataframe_asset('stocks')
+          batch_def = asset.add_batch_definition_whole_dataframe('batch')
+          batch = batch_def.get_batch(batch_parameters={'dataframe': df})
+          suite = context.suites.add(gx.ExpectationSuite(name='ci_suite'))
+          suite.add_expectation(gx.expectations.ExpectTableColumnsToMatchSet(
+              column_set=['ticker', 'date', 'open', 'high', 'low', 'close', 'volume'],
+              exact_match=False
+          ))
+          suite.add_expectation(gx.expectations.ExpectColumnValuesToNotBeNull(column='ticker'))
+          suite.add_expectation(gx.expectations.ExpectColumnValuesToNotBeNull(column='close'))
+          suite.add_expectation(gx.expectations.ExpectColumnPairValuesAToBeGreaterThanB(
+              column_A='high', column_B='low', or_equal=True
+          ))
+          vd = context.validation_definitions.add(gx.ValidationDefinition(
+              name='ci_validation', data=batch_def, suite=suite
+          ))
+          results = vd.run(batch_parameters={'dataframe': df})
+          passed = sum(1 for r in results.results if r.success)
+          failed = sum(1 for r in results.results if not r.success)
+          print(f'Passed: {passed}, Failed: {failed}')
+          if failed > 0:
+              exit(1)
+          print('All checks passed!')
+          "

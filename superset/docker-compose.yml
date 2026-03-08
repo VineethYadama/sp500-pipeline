@@ -1,0 +1,20 @@
+services:
+  superset:
+    image: apache/superset:latest
+    environment:
+      SUPERSET_SECRET_KEY: 'sp500supersetsecret2026'
+      SQLALCHEMY_DATABASE_URI: 'sqlite:////app/superset_home/superset.db'
+    ports:
+      - "8088:8088"
+    volumes:
+      - superset-home:/app/superset_home
+      - ../data:/app/data
+    command: >
+      bash -c "pip install duckdb-engine &&
+      superset db upgrade &&
+      superset fab create-admin --username admin --firstname Admin --lastname User --email admin@example.com --password admin &&
+      superset init &&
+      superset run -h 0.0.0.0 -p 8088"
+
+volumes:
+  superset-home:

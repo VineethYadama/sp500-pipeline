@@ -1,0 +1,12 @@
+loguru==0.7.2
+pydantic==2.7.4
+pydantic-settings==2.2.1
+yfinance==0.2.51
+pandas==2.2.2
+pyarrow==16.1.0
+requests==2.32.3
+python-dotenv==1.0.1
+tenacity==8.3.0
+tqdm==4.66.4
+azure-storage-blob==12.19.0
+azure-storage-file-datalake==12.14.0

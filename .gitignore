@@ -1,0 +1,26 @@
+# Environment variables (contains secrets!)
+.env
+
+# Data files (too large for GitHub)
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# dbt
+sp500_dbt/target/
+sp500_dbt/dbt_packages/
+sp500_dbt/logs/
+
+# Airflow
+airflow/logs/
+airflow/plugins/
+
+# Superset
+superset/superset_home/
+
+# Mac
+.DS_Store

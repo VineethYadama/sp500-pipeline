@@ -1,0 +1,47 @@
+[0m17:48:52.495269 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10703eb10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106fd8190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10706d290>]}
+
+
+============================== 17:48:52.498131 | 63dc3458-e065-4152-a5ba-9ec304086d84 ==============================
+[0m17:48:52.498131 [info ] [MainThread]: Running with dbt=1.11.7
+[0m17:48:52.498449 [debug] [MainThread]: running dbt with arguments {'fail_fast': 'False', 'no_print': 'None', 'target_path': 'None', 'printer_width': '80', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'indirect_selection': 'eager', 'debug': 'False', 'empty': 'None', 'profiles_dir': '/Users/vineetharjun/.dbt', 'warn_error': 'None', 'log_format': 'default', 'invocation_command': 'dbt init sp500_dbt', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'version_check': 'True', 'quiet': 'False', 'introspect': 'True', 'static_parser': 'True', 'log_path': 'logs', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'write_json': 'True', 'log_cache_events': 'False'}
+[0m17:48:52.507575 [info ] [MainThread]: Creating dbt configuration folder at /Users/vineetharjun/.dbt
+[0m17:48:52.508498 [debug] [MainThread]: Starter project path: /Users/vineetharjun/anaconda3/envs/pipeline/lib/python3.11/site-packages/dbt/include/starter_project
+[0m17:48:52.513387 [info ] [MainThread]: 
+Your new dbt project "sp500_dbt" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m17:48:52.513663 [info ] [MainThread]: Setting up your profile.
+[0m17:49:08.411508 [info ] [MainThread]: Profile sp500_dbt written to /Users/vineetharjun/.dbt/profiles.yml using target's sample configuration. Once updated, you'll be able to start developing with dbt.
+[0m17:49:08.664689 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 16.20977, "process_in_blocks": "0", "process_kernel_time": 0.213067, "process_mem_max_rss": "111919104", "process_out_blocks": "0", "process_user_time": 0.640085}
+[0m17:49:08.666595 [debug] [MainThread]: Command `dbt init` succeeded at 17:49:08.665498 after 16.21 seconds
+[0m17:49:08.667596 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106817450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x102afaed0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x102afad10>]}
+[0m17:49:08.668299 [debug] [MainThread]: Flushing usage events
+[0m17:49:08.898666 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:02:21.447262 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x102921dd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10759dc90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10759e6d0>]}
+
+
+============================== 18:02:21.450255 | 949d2fc9-1024-4d6b-a787-8e1c3a528051 ==============================
+[0m18:02:21.450255 [info ] [MainThread]: Running with dbt=1.11.7
+[0m18:02:21.450578 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'write_json': 'True', 'profiles_dir': '/Users/vineetharjun/.dbt', 'invocation_command': 'dbt run --select stg_macro', 'version_check': 'True', 'static_parser': 'True', 'no_print': 'None', 'debug': 'False', 'partial_parse': 'True', 'use_colors': 'True', 'empty': 'False', 'log_path': 'logs', 'printer_width': '80', 'quiet': 'False', 'fail_fast': 'False', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'target_path': 'None', 'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'introspect': 'True', 'log_format': 'default'}
+[0m18:02:21.450908 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/vineetharjun/sp500_pipeline/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:02:21.453092 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.043321874, "process_in_blocks": "0", "process_kernel_time": 0.153883, "process_mem_max_rss": "116375552", "process_out_blocks": "0", "process_user_time": 0.60216}
+[0m18:02:21.453318 [debug] [MainThread]: Command `dbt run` failed at 18:02:21.453277 after 0.04 seconds
+[0m18:02:21.453500 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1072c9e10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107555ad0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1013be590>]}
+[0m18:02:21.453662 [debug] [MainThread]: Flushing usage events
+[0m18:02:21.664187 [debug] [MainThread]: An error was encountered while trying to flush usage events
